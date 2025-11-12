@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/nomad-todolist/static/css/main.cf91456d.css",
+    "main.js": "/nomad-todolist/static/js/main.e0a30e56.js",
+    "static/js/453.874d758d.chunk.js": "/nomad-todolist/static/js/453.874d758d.chunk.js",
+    "index.html": "/nomad-todolist/index.html",
+    "main.cf91456d.css.map": "/nomad-todolist/static/css/main.cf91456d.css.map",
+    "main.e0a30e56.js.map": "/nomad-todolist/static/js/main.e0a30e56.js.map",
+    "453.874d758d.chunk.js.map": "/nomad-todolist/static/js/453.874d758d.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.cf91456d.css",
+    "static/js/main.e0a30e56.js"
+  ]
+}
