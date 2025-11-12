@@ -3,25 +3,33 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import CreateTodo from "./CreateTodo";
 import Todo from "./Todo";
 
-import { categorizedSelector, selectedCategoryState } from "../state/todoList";
-import { Categories } from "../types";
+import { categoriesState, categorizedSelector, selectedCategoryState } from "../state/todoList";
+import CreateCategory from "./CreateCategory";
 
 const TodoList = () => {
   const setSelectedCategory = useSetRecoilState(selectedCategoryState);
   const todos = useRecoilValue(categorizedSelector);
+  const categories = useRecoilValue(categoriesState);
 
   const handleInput = (e: React.FormEvent<HTMLSelectElement>) => {
-    setSelectedCategory(parseInt(e.currentTarget.value) as any);
+    setSelectedCategory(e.currentTarget.value as any);
   };
 
   return (
     <div>
       <h1>Todo</h1>
       <hr />
+      <CreateCategory />
+      <hr />
       <select onInput={handleInput}>
-        <option value={Categories.BEFORE}>BEFORE</option>
-        <option value={Categories.DOING}>DOING</option>
-        <option value={Categories.DONE}>DONE</option>
+        {categories.map((cate) => (
+          <option
+            key={cate}
+            value={cate}
+          >
+            {cate}
+          </option>
+        ))}
       </select>
       <CreateTodo />
       <ul>

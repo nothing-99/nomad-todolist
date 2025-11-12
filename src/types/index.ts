@@ -1,15 +1,16 @@
 export interface TodoItem {
   id: number;
   text: string;
-  category: Categories;
+  category: Category;
 }
 
 export interface Form {
   todo: string;
 }
 
+export type Category = Categories | string;
 export enum Categories {
-  "BEFORE",
-  "DOING",
-  "DONE",
+  BEFORE = "BEFORE",
+  DOING = "DOING",
+  DONE = "DONE",
 }

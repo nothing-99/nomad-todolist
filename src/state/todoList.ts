@@ -1,33 +1,41 @@
 import { atom, selector } from "recoil";
 
-import { Categories, TodoItem } from "../types";
+import { Categories, Category, TodoItem } from "../types";
 
-const todoListdefaultValue: TodoItem[] = [
-  {
-    id: 1,
-    text: "Buy bitcoin",
-    category: Categories.BEFORE,
-  },
-  {
-    id: 2,
-    text: "Study react",
-    category: Categories.BEFORE,
-  },
-  {
-    id: 3,
-    text: "Read operating system",
-    category: Categories.BEFORE,
-  },
-  {
-    id: 4,
-    text: "Clean the room",
-    category: Categories.BEFORE,
-  },
-];
+const loadCategoryFromStorage = (): Category[] => {
+  const saved = localStorage.getItem("nomad-category");
+  return saved ? JSON.parse(saved) : [Categories.BEFORE, Categories.DOING, Categories.DONE];
+};
+
+const loadTodoListFromStorage = (): TodoItem[] => {
+  const saved = localStorage.getItem("nomad-todolist");
+  return saved ? JSON.parse(saved) : [];
+};
+
+export const categoriesState = atom<Category[]>({
+  key: "categories",
+  default: loadCategoryFromStorage(),
+  effects: [
+    ({ onSet }) => {
+      // state가 변경될 때마다 localStorage에 자동 저장
+      onSet((newValue) => {
+        localStorage.setItem("nomad-category", JSON.stringify(newValue));
+      });
+    },
+  ],
+});
 
 export const todoListState = atom<TodoItem[]>({
   key: "todoList",
-  default: todoListdefaultValue,
+  default: loadTodoListFromStorage(),
+  effects: [
+    ({ onSet }) => {
+      // state가 변경될 때마다 localStorage에 자동 저장
+      onSet((newValue) => {
+        localStorage.setItem("nomad-todolist", JSON.stringify(newValue));
+      });
+    },
+  ],
 });
 
 export const selectedCategoryState = atom<Categories>({
@@ -41,16 +49,8 @@ export const categorizedSelector = selector({
     const todos = get(todoListState);
     const selectedCategory = get(selectedCategoryState);
 
-    const beforeTodos = todos.filter((todo) => todo.category === Categories.BEFORE);
-    const doingTodos = todos.filter((todo) => todo.category === Categories.DOING);
-    const doneTodos = todos.filter((todo) => todo.category === Categories.DONE);
+    const selectedTodos = todos.filter((todo) => todo.category === selectedCategory);
 
-    console.log(beforeTodos);
-    console.log(doingTodos);
-    console.log(doneTodos);
-
-    let selectedTodos = selectedCategory === Categories.BEFORE ? beforeTodos : selectedCategory === Categories.DOING ? doingTodos : selectedCategory === Categories.DONE ? doneTodos : [];
-
-    return selectedTodos;
+    return selectedTodos || [];
   },
 });

@@ -1,11 +1,12 @@
-import { useSetRecoilState } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 
-import { todoListState } from "../state/todoList";
+import { categoriesState, todoListState } from "../state/todoList";
 
-import { Categories, type TodoItem } from "../types";
+import { type TodoItem } from "../types";
 
 const Todo = ({ id, text, category }: TodoItem) => {
   const setTodoList = useSetRecoilState(todoListState);
+  const categories = useRecoilValue(categoriesState);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     const {
@@ -17,8 +18,10 @@ const Todo = ({ id, text, category }: TodoItem) => {
       const backArr = todos.slice(findIndex + 1);
       const newTodo = {
         ...todos[findIndex],
-        category: parseInt(name),
+        category: name,
       };
+
+      localStorage.setItem("nomad-todolist", JSON.stringify([...frontArr, newTodo, ...backArr]));
       return [...frontArr, newTodo, ...backArr] as TodoItem[];
     });
   };
@@ -26,30 +29,19 @@ const Todo = ({ id, text, category }: TodoItem) => {
   return (
     <li>
       <span>{text}</span>
-      {category !== Categories.BEFORE && (
-        <button
-          name={Categories.BEFORE + ""}
-          onClick={handleClick}
-        >
-          BEFORE
-        </button>
-      )}
-      {category !== Categories.DOING && (
-        <button
-          name={Categories.DOING + ""}
-          onClick={handleClick}
-        >
-          DOING
-        </button>
-      )}
-      {category !== Categories.DONE && (
-        <button
-          name={Categories.DONE + ""}
-          onClick={handleClick}
-        >
-          DONE
-        </button>
-      )}
+      {categories.map((cate) => {
+        if (cate !== category) {
+          return (
+            <button
+              name={cate}
+              onClick={handleClick}
+            >
+              {cate}
+            </button>
+          );
+        }
+        return null;
+      })}
     </li>
   );
 };
